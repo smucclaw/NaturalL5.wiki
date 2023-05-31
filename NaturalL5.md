@@ -6,23 +6,23 @@ This page attempts to redefine the L4 language from scratch. This modified langu
 
 NaturalL4 suffers from several shortcomings. These include but not limited to
 1. Language bloat
-  - New keywords and keyword aliases are constantly added with little documentation
+    - New keywords and keyword aliases are constantly added with little documentation
 2. Vague semantics
-  - The language is intended to be a spreadsheet language, leading to massive difficulties in describing the syntax
-  - Lack of denotational semantics. There is no canonical interpretation of each keyword/statement and no glossary on how each term is interpreted in each backend. This is further complicated by the proliferation of aliases, where what seems like aliases might have different meanings in the backend.
-  - The lack of a canonical interpretation also leads to backends potentially interpreting the language differently
-  - The lack of a type system adds to the vague-ness of the language
+    - The language is intended to be a spreadsheet language, leading to massive difficulties in describing the syntax
+    - Lack of denotational semantics. There is no canonical interpretation of each keyword/statement and no glossary on how each term is interpreted in each backend. This is further complicated by the proliferation of aliases, where what seems like aliases might have different meanings in the backend.
+    - The lack of a canonical interpretation also leads to backends potentially interpreting the language differently
+    - The lack of a type system adds to the vague-ness of the language
 3. Implementation bloat
-  - The backend is in need of a refactor/rewrite due to the sheer amount of unmaintained code.
+    - The backend is in need of a refactor/rewrite due to the sheer amount of unmaintained code.
 
 This repository attempts to create a basis for a rewrite of L4. Hence
 1. L5 is to be minimal. E.g.,
-  - Keywords have unique semantics. No aliases
+    - Keywords have unique semantics. No aliases
 2. L5 is to be explicit.
-  - Each keyword/statement has a well-defined meaning and syntax
+    - Each keyword/statement has a well-defined meaning and syntax
 3. L5 is to be a text-based language
-  - Allows easier local development of the language by leveraging existing tooling
-  - Allows greater usability via existing tooling
+    - Allows easier local development of the language by leveraging existing tooling
+    - Allows greater usability via existing tooling
 
 # Execution Model
 
