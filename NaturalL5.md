@@ -2,7 +2,7 @@
 
 This page attempts to redefine the L4 language from scratch. This modified language will be referred to as L5.
 
-## Principles alksdjlaksdj
+## Principles alksdj
 
 NaturalL4 suffers from several shortcomings. These include but not limited to
 1. Language bloat
