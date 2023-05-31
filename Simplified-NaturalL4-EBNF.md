@@ -106,3 +106,7 @@ simple_scenario_rule :=
     ("GIVEN" relational_predicate)...
     ("EXPECT" relational_predicate)...
 ```
+
+# Examples
+
+@TODO
