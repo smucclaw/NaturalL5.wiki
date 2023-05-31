@@ -4,7 +4,7 @@ This page attempts to redefine the L4 language from scratch. This modified langu
 
 ## Principles
 
-NaturalL4 suffers from several shortcomings. These include but not limited to
+NaturalL4 suffers from several shortcomings. These include but are not limited to
 1. Language bloat
     - New keywords and keyword aliases are constantly added with little documentation
 2. Vague semantics
