@@ -31,9 +31,9 @@ regulative_rule :=
     deontic_temporal_action
 
     # What to do if regulation followed
-    ["IF_FULFILLED" [rule_label | regulative_rule]] 
+    ["IF_FULFILLED" (rule_label | regulative_rule)] 
     # What to do if regulation violated
-    ["IF_NOT_FULFILLED" [rule_label | regulative_rule]]
+    ["IF_NOT_FULFILLED" (rule_label | regulative_rule)]
 
     @TODO: Support WHERE clause?
 
@@ -42,12 +42,12 @@ regulative_constraint :=
     | attribute_constraint
     | conditional_constraint
 
-subject_constraint := "WHO" relational_predicate 
+subject_constraint := "WHO" bool_struct
 
-attribute_constraint := "WHOSE" relational_predicate
+attribute_constraint := "WHOSE" bool_struct
 
 conditional_constraint := 
-    "WHEN" relational_predicate
+    "IF" relational_predicate
     ["UNLESS" relational_predicate]
 
 deontic_temporal_action :=
