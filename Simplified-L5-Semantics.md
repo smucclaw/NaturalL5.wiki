@@ -25,7 +25,7 @@ variable_declaration :=
 expr := @TODO
 
 # Literal instances
-literal := @TODO # Bool, Str, Int, Float
+literal := @TODO # Bool, Int, Float
 
 # Label format
 label := @desc: "`" wrapped and escaped 
