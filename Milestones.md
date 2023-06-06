@@ -7,6 +7,8 @@
 		- Intermediate Representation (JSON) -> Web app
 		- Integrate SMT solver
 			- Z3-Wasm
+    - Setup testing infrastructure for the language
+    - Setup infrastructure for the standard lib
  
 2. Give a denotational semantics of L5. "Represent everything"
 	- General enough to encode "any" law.
