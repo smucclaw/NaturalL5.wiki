@@ -15,20 +15,39 @@ type_definition :=
 type_declaration := 
     type_label "(" variable_definition_args ")"
 
-type_declaration_args := expr | ( "," type_declaration_args )
+type_declaration_args := ( expr ) | "," type_declaration_args
 
 # Variable declaration
 variable_declaration :=
-    variable_label ( e | ":" type_label ) "=" expr
+    variable_label "=" (
+        type_declaration
+        | @TODO
+    )
 
 # Concrete instance of a type
-expr := @TODO
-
-# Literal instances
-literal := @TODO # Bool, Int, Float
+expr := variable_label | literal_types | @TODO
 
 # Label format
 label := @desc: "`" wrapped and escaped 
 ```
 
 ## Data model
+
+
+## Examples
+
+```
+Person {
+    can_walk: bool
+    can_drink: bool
+    can_eat: bool
+    sing: Action
+}
+
+qualifies (p:Person) {
+    p.can_walk && (p.can_drink || p.can_eat)
+} 
+
+Person ? qualifies(this)
+    => p.sing
+```
