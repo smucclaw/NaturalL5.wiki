@@ -19,7 +19,7 @@ type_declaration_args := expr | ( "," type_declaration_args )
 
 # Variable declaration
 variable_declaration :=
-    variable_label "=" expr
+    variable_label ( e | ":" type_label ) "=" expr
 
 # Concrete instance of a type
 expr := @TODO
