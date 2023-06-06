@@ -10,4 +10,12 @@ End Product
 	- Integrate SMT solver
 		- Z3-Wasm
  
-2. Give a denotational semantics of L5.
+2. Give a denotational semantics of L5. "Represent everything"
+- General enough to encode "any" law.
+
+3. Tooling
+Typescript Parser -> JSON
+Use Case:
+1. Run on browser
+2. Get JSON internally
+3. POST Request with JSON as body to (Anything computationally heavy, that can't be on the web)
