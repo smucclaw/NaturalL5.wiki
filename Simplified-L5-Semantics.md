@@ -15,7 +15,7 @@ type_definition :=
 type_declaration := 
     type_label "(" variable_definition_args ")"
 
-type_declaration_args := ( expr ) | "," type_declaration_args
+type_declaration_args := expr | ( "," type_declaration_args )
 
 # Variable declaration
 variable_declaration :=
