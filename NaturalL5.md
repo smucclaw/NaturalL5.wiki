@@ -20,7 +20,8 @@ This repository attempts to create a basis for a rewrite of L4. Hence
     - Keywords have unique semantics. No aliases
 2. L5 is to be explicit.
     - Each keyword/statement has a well-defined meaning and syntax
-3. L5 is to be a text-based language
+    - Minimal natural language: Do not import the vagueness of natural language into the semantics
+3. L5 is to be a text-based language rather than a spreadsheet based language
     - Allows easier local development of the language by leveraging existing tooling
     - Allows greater usability via existing tooling
 
