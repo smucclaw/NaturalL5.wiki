@@ -22,7 +22,7 @@ variable_declaration :=
     variable_label "=" expr
 
 # Concrete instance of a type
-expr := variable_label | literal_types | @TODO
+expr := @TODO
 
 # Label format
 label := @desc: "`" wrapped and escaped 
