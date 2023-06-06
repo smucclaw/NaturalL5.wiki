@@ -12,9 +12,20 @@ type_definition :=
     "}"
 
 # Declare instance of type
-variable_definition := 
-    "DEFINE" variable_label "IS" type_label
-    ["HAS" variable_label "IS" type_attribute_label]...
+type_declaration := 
+    type_label "(" variable_definition_args ")"
+
+type_declaration_args := ( expr ) | "," type_declaration_args
+
+# Variable declaration
+variable_declaration :=
+    variable_label "=" (
+        type_declaration
+        | @TODO
+    )
+
+# Concrete instance of a type
+expr := variable_label | literal_types | @TODO
 
 # Label format
 label := @desc: "`" wrapped and escaped 
