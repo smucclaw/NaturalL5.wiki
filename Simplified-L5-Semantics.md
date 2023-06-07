@@ -54,10 +54,30 @@ Person {
 
 `Party Like An Animal`: Action<Person>
 
-qualifies (p:Person) {
-    p.walk && (p.drink || p.eat)
+qualifies<T> (t) {
+    t.walk && (t.drink || t.eat)
 } 
 
 Person ? qualifies(this)
     => `Party Like An Animal`<Person>(p)
+```
+
+### German Tax Law
+
+```
+consuming: Action<Person, Beverage>
+
+Beverage {
+  is_alcoholic: bool
+}
+
+qualifies<T> (t) {
+    t.walk && (drink(t) || t.eat)
+} 
+
+drink<T> (t) {
+  consuming(t, Beverage(true)) || consuming(t, Beverage(false))
+}
+
+Person ? qualifies => sing
 ```
