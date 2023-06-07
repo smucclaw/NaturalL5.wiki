@@ -62,4 +62,13 @@ Person ? qualifies(this)
     => `Party Like An Animal`<Person>(p)
 ```
 
-###
+```
+`cook for` (p:Person, f:Food) {
+ ...
+}
+
+`cook burger for` (p:Person) {
+  `cook for`(p, Burger)
+}
+
+MUST `cook burger for`
