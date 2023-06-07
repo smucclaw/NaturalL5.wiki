@@ -54,7 +54,7 @@ Person ? qualifies(this)
 
 ## Must Sing 1
 ```
-EVERY PERSON
+PARTY "PERSON"
 WHO   "walks"
 AND   "eats" OR "drinks"
 MUST sing
