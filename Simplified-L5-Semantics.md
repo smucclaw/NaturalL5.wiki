@@ -88,7 +88,7 @@ qualifies<T> (t) {
 } 
 
 drink<T> (t) {
-  `consuming an alcoholic beverage` || `consuming a non-alcoholic beverage`
+  t.`consuming an alcoholic beverage` || t.`consuming a non-alcoholic beverage`
 }
 
 Person ? qualifies => sing(this)
