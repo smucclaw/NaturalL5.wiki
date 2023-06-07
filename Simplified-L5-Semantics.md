@@ -83,6 +83,10 @@ EVERY Person
 WHO abuses[this.pet]
 WHEN NOT this.pet.dead
 MUST `give up`[this.pet]
+
+EVERY Person
+WHO NOT this.pet.dead
+MUST NOT `give up`[this.pet]
 ```
 
 ```
