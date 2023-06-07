@@ -46,35 +46,32 @@ MUST sing
 
 qualifies MEANS walks AND (drinks OR eats)
 drinks MEANS `consuming {`an alcoholic` OR `a non-alcoholic`} beverage`
+
+EVERY Person
+WHO abuses => this.pet @TODO
+WHEN NOT this.pet.dead @TODO
+MUST `give up pet`
 ```
 
 ```
-Pet {
-  `is dead`: bool
-}
-
 Person {
   walk: bool
   `consuming an alcoholic beverage`: bool
   `consuming a non-alcoholic beverage`: bool
   eat: bool
-  pet: Maybe<Pet>
 }
 
 sing: Action<Person>
-`give up pet`: Action<Person>
 
 qualifies<T> (t) {
     t.walk && (drink(t) || t.eat)
-} 
+}
 
 drink<T> (t) {
   t.`consuming an alcoholic beverage` || t.`consuming a non-alcoholic beverage`
 }
 
 $ `Must you sing?` :: Person ? qualifies => sing(this)
-
-$ `Must give up pet?` :: Person ? (??) => `give up pet`(this)
 ```
 
 
