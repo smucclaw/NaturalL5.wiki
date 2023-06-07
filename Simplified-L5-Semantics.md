@@ -74,5 +74,35 @@ drink<T> (t) {
 $ `Must you sing?` :: Person ? qualifies => sing(this)
 ```
 
+### Abuses pet contradiction
+
+L5 encoding must detect the contradiction
+
+```
+EVERY Person
+WHO abuses[this.pet]
+WHEN NOT this.pet.dead
+MUST `give up`[this.pet]
+```
+
+```
+Pet {
+    dead: bool
+}
+
+Person {
+    pet: Maybe<Pet>
+}
+
+`give up`[Pet] :: Action<Person>
+
+$ `1: Must give up pet?` :: Person 
+    ? `abuses`[this.pet] && !this.pet.dead
+    => `give up`[this.pet]
+
+$ `2: Must give up pet?` :: Person
+    ? !this.pet.dead
+    => !`give up`[this.pet]
+```
 
 ### German Tax Law
