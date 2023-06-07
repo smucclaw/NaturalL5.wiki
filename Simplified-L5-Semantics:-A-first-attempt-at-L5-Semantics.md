@@ -3,6 +3,10 @@
 1. First Order Logic (without quantifiers)
 2. _Concretising_ (See Section on usage flow)
 
+## Cheesy Motto
+
+@TODO
+
 ## Usage Flow
 
 1. User writes in syntactic sugar that resembles L4 (but requires more annotating information). Call this _Natural L5_.
