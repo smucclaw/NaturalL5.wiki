@@ -51,3 +51,11 @@ qualifies (p:Person) {
 Person ? qualifies(this)
     => p.sing
 ```
+
+## Must Sing 1
+```
+EVERY PERSON
+WHO   "walks"
+AND   "eats" OR "drinks"
+MUST sing
+```
