@@ -39,22 +39,23 @@ label := @desc: "`" wrapped and escaped
 ### User Facing Plain Text - Must Party Like An Animal Example
 ```
 PARTY Person
-WHO   walks
-AND   (eats OR drinks)
+WHO   qualifies
 MUST  `Party Like An Animal`
+
+qualifies MEANS walks AND (eats OR drinks)
 ```
 
 ```
 Person {
-    can_walk: bool
-    can_drink: bool
-    can_eat: bool
+    walk: bool
+    drink: bool
+    eat: bool
 }
 
 `Party Like An Animal`: Action<Person>
 
 qualifies (p:Person) {
-    p.can_walk && (p.can_drink || p.can_eat)
+    p.walk && (p.drink || p.eat)
 } 
 
 Person ? qualifies(this)
