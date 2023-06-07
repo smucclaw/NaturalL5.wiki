@@ -37,11 +37,12 @@ label := @desc: "`" wrapped and escaped
 ## Examples
 
 ```
+sing: Action<Person>
+
 Person {
     can_walk: bool
     can_drink: bool
     can_eat: bool
-    sing: Action
 }
 
 qualifies (p:Person) {
@@ -49,7 +50,7 @@ qualifies (p:Person) {
 } 
 
 Person ? qualifies(this)
-    => p.sing
+    => sing(p)
 ```
 
 ## Must Sing 1
