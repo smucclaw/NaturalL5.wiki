@@ -34,7 +34,7 @@ label := @desc: "`" wrapped and escaped
 ## Data model
 
 
-## Examples
+## L5 Examples
 
 ```
 sing: Action<Person>
@@ -53,7 +53,7 @@ Person ? qualifies(this)
     => sing(p)
 ```
 
-## Must Party Like An Animal Example
+## User Facing Plain Text - Must Party Like An Animal Example
 ```
 PARTY Person
 WHO   walks
