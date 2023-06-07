@@ -62,22 +62,37 @@ Person ? qualifies(this)
     => `Party Like An Animal`<Person>(p)
 ```
 
-### German Tax Law
+### Must Sing More
 
 ```
-consuming: Action<Person, Beverage>
+EVERY Person
+WHO qualifies
+MUST sing
 
-Beverage {
-  is_alcoholic: bool
+qualifies MEANS walks AND (drinks OR eats)
+drinks MEANS `consuming an alcoholic beverage` OR `consuming a non-alcoholic beverage`
+```
+
+```
+Person {
+  walk: bool
+  `consuming an alcoholic beverage`: bool
+  `consuming a non-alcoholic beverage`: bool
+  eat: bool
 }
+
+sing: Action<Person>
 
 qualifies<T> (t) {
     t.walk && (drink(t) || t.eat)
 } 
 
 drink<T> (t) {
-  consuming(t, Beverage(true)) || consuming(t, Beverage(false))
+  `consuming an alcoholic beverage` || `consuming a non-alcoholic beverage`
 }
 
 Person ? qualifies => sing
 ```
+
+
+### German Tax Law
