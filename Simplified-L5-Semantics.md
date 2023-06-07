@@ -63,13 +63,8 @@ Person {
 
 sing: Action<Person>
 
-qualifies<T> (t) {
-    t.walk && (drink(t) || t.eat)
-}
-
-drink<T> (t) {
-  t.`consuming an alcoholic beverage` || t.`consuming a non-alcoholic beverage`
-}
+qualifies<T> (t) => t.walk && (drink(t) || t.eat)
+drink<T> (t) => t.`consuming an alcoholic beverage` || t.`consuming a non-alcoholic beverage`
 
 $ `Must you sing?` :: Person ? qualifies => sing(this)
 ```
