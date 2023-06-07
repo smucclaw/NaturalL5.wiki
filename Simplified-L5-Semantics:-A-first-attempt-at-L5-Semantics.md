@@ -1,6 +1,20 @@
 ## Features to support
 
 1. First Order Logic (without quantifiers)
+2. _Concretising_ (See Section on usage flow)
+
+## Usage Flow
+
+1. User writes in syntactic sugar that resembles L4 (but requires more annotating information). Call this _Natural L5_.
+    - The code written consists of two components (support separate files?)
+        1. Declarative Rules
+            - Declarative Rules involve a static declaration of constraints. Some backends should be built upon this. E.g., backends that look for contradictions should rely on the types declared in the Declarative Rules to look for contradictions
+        2. Concrete Invocation
+            - Concrete Invocation involves declaring explicitly instances of the types and applying the declarative rules upon these declared instances. Some backends should be built upon this. E.g., the current Vue-pdpa form.
+2. _Natural L5_ gets compiled into an extremely explicit language _L5_
+    - The L5 output can be used as an intermediate representation for development and debugging, and the explicit types automatically declared in L5 can be helpful as debugging info for the user
+    - The AST of _L5_ can be transpiled to JSON, which different backends can use.
+    - A higher level API over the AST of _L5_ can also be written to simplify backend implementations.
 
 ## EBNF
 
