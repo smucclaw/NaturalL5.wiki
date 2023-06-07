@@ -101,7 +101,7 @@ Person {
 `give up`[Pet] :: Action<Person>
 
 $ `1: Must give up pet?` :: Person 
-    ? `abuses`[this.pet] && !this.pet.dead
+    ? abuses[this.pet] && !this.pet.dead
     => `give up`[this.pet]
 
 $ `2: Must give up pet?` :: Person
