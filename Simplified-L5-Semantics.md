@@ -53,10 +53,10 @@ Person ? qualifies(this)
     => sing(p)
 ```
 
-## Must Sing 1
+## Must Party Like An Animal Example
 ```
 PARTY Person
 WHO   walks
 AND   (eats OR drinks)
-MUST  sing
+MUST  `Party Like An Animal`
 ```
