@@ -37,13 +37,13 @@ label := @desc: "`" wrapped and escaped
 ## L5 Examples
 
 ```
-sing: Action<Person>
-
 Person {
     can_walk: bool
     can_drink: bool
     can_eat: bool
 }
+
+`Party Like An Animal`: Action<Person>
 
 qualifies (p:Person) {
     p.can_walk && (p.can_drink || p.can_eat)
