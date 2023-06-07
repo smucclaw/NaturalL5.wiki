@@ -36,6 +36,14 @@ label := @desc: "`" wrapped and escaped
 
 ## L5 Examples
 
+### User Facing Plain Text - Must Party Like An Animal Example
+```
+PARTY Person
+WHO   walks
+AND   (eats OR drinks)
+MUST  `Party Like An Animal`
+```
+
 ```
 Person {
     can_walk: bool
@@ -53,10 +61,4 @@ Person ? qualifies(this)
     => `Party Like An Animal`<Person>(p)
 ```
 
-## User Facing Plain Text - Must Party Like An Animal Example
-```
-PARTY Person
-WHO   walks
-AND   (eats OR drinks)
-MUST  `Party Like An Animal`
-```
+###
