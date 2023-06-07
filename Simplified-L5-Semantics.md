@@ -36,35 +36,10 @@ label := @desc: "`" wrapped and escaped
 
 ## L5 Examples
 
-### User Facing Plain Text - Must Party Like An Animal Example
-```
-PARTY Person
-WHO   qualifies
-MUST  `Party Like An Animal`
-
-qualifies MEANS walks AND (eats OR drinks)
-```
-
-```
-Person {
-    walk: bool
-    drink: bool
-    eat: bool
-}
-
-`Party Like An Animal`: Action<Person>
-
-qualifies<T> (t) {
-    t.walk && (t.drink || t.eat)
-} 
-
-Person ? qualifies(this)
-    => `Party Like An Animal`(this)
-```
-
 ### Must Sing More
 
 ```
+$ Must you sing?
 EVERY Person
 WHO qualifies
 MUST sing
@@ -91,7 +66,7 @@ drink<T> (t) {
   t.`consuming an alcoholic beverage` || t.`consuming a non-alcoholic beverage`
 }
 
-Person ? qualifies => sing(this)
+$ `Must you sing?` :: Person ? qualifies => sing(this)
 ```
 
 
