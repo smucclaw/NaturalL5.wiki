@@ -40,7 +40,7 @@ label := @desc: "`" wrapped and escaped
 
 ```
 $ Must you sing?
-EVERY Person
+PARTY Person
 WHO qualifies
 MUST sing
 
@@ -69,14 +69,14 @@ $ `Must you sing?` :: p:Person ? qualifies(p) => sing(p)
 L5 encoding must detect the contradiction
 
 ```
-EVERY p:Person
-WHO abuses[p.pet]
-WHEN NOT p.pet.dead
-MUST `give up`[p.pet]
+PARTY petowner:Person
+WHO abuses[petowner.pet]
+WHEN NOT petowner.pet.dead
+MUST `give up`[petowner.pet]
 
-EVERY p:Person
-WHO NOT p.pet.dead
-MUST NOT `give up`[p.pet]
+PARTY petowner:Person
+WHO NOT petowner.pet.dead
+MUST NOT `give up`[petowner.pet]
 ```
 
 ```
@@ -90,13 +90,47 @@ Person {
 
 `give up`[Pet] :: Action<Person>
 
-$ `1: Must give up pet?` :: p:Person 
-    ? abuses[p.pet] && !p.pet.dead
-    => `give up`[p.pet]
+$ `1: Must give up pet?` :: petowner:Person 
+    ? abuses[petowner.pet] && !petowner.pet.dead
+    => `give up`[petowner.pet]
 
-$ `2: Must give up pet?` :: p:Person
-    ? !p.pet.dead
-    => !`give up`[p.pet]
+$ `2: Must give up pet?` :: petowner:Person
+    ? !petowner.pet.dead
+    => !`give up`[petowner.pet]
+```
+
+### Abuses Pet Two Parties
+
+```
+$ Report abuse
+Every friend:Person, petowner:Person
+WHERE `{friend} abuses {petowner's pet}`
+WHEN petowner's pet `is dead`
+MUST `{petowner} report {friend}`
+```
+Or
+```
+$ Report abuse
+Every friend:Person, petowner:Person
+WHERE `{friend} abuses {petowner.pet}`
+WHEN petowner.pet.`is dead`
+MUST `{petowner} report {friend}`
+```
+
+```
+Pet {
+    `is dead`: bool
+}
+
+Person {
+    pet: Maybe<Pet>
+}
+
+`{Person} report {Person}` :: Action<Person, Person>
+
+$`Report abuse` :: friend:Person, petowner:Person
+    ? `{friend} abuses {petowner.pet}` && petowner.pet.`is dead`
+    => `{petowner} report {friend}`
 ```
 
 ### German Tax Law
