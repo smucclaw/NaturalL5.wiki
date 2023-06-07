@@ -59,7 +59,7 @@ qualifies<T> (t) {
 } 
 
 Person ? qualifies(this)
-    => `Party Like An Animal`<Person>(p)
+    => `Party Like An Animal`(this)
 ```
 
 ### Must Sing More
@@ -70,7 +70,7 @@ WHO qualifies
 MUST sing
 
 qualifies MEANS walks AND (drinks OR eats)
-drinks MEANS `consuming {`an alcoholic` OR `non-alcoholic`} beverage`
+drinks MEANS `consuming {`an alcoholic` OR `a non-alcoholic`} beverage`
 ```
 
 ```
@@ -91,7 +91,7 @@ drink<T> (t) {
   `consuming an alcoholic beverage` || `consuming a non-alcoholic beverage`
 }
 
-Person ? qualifies => sing
+Person ? qualifies => sing(this)
 ```
 
 
