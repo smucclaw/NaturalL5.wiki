@@ -1,7 +1,7 @@
 ## Features to support
 
 1. First Order Logic (without quantifiers)
-2. _Concretising_ (See Section on usage flow)
+2. _Concrete Invocation_ (See Section on usage flow)
 
 ## Cheesy Motto
 
