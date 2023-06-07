@@ -26,7 +26,7 @@
 # Declare type
 type_definition := 
     "type" type_label "{" 
-        (type_attribute_label " " type_label)...
+        (type_attribute_label type_label)...
     "}"
 
 # Declare instance of type
