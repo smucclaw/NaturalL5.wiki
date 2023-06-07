@@ -151,4 +151,10 @@ $`Report abuse` :: friend:Person, petowner:Person
     => `{petowner} report {friend}`
 ```
 
+### Deontic Actions
+
+```
+@TODO
+```
+
 ### German Tax Law
