@@ -70,7 +70,7 @@ WHO qualifies
 MUST sing
 
 qualifies MEANS walks AND (drinks OR eats)
-drinks MEANS `consuming an alcoholic beverage` OR `consuming a non-alcoholic beverage`
+drinks MEANS `consuming {an alcoholic OR non-alcoholic} beverage`
 ```
 
 ```
