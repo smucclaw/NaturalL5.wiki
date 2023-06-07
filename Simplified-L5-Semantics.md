@@ -50,7 +50,7 @@ qualifies (p:Person) {
 } 
 
 Person ? qualifies(this)
-    => sing(p)
+    => `Party Like An Animal`(p)
 ```
 
 ## User Facing Plain Text - Must Party Like An Animal Example
