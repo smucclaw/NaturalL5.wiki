@@ -46,11 +46,6 @@ MUST sing
 
 qualifies MEANS walks AND (drinks OR eats)
 drinks MEANS `consuming {`an alcoholic` OR `a non-alcoholic`} beverage`
-
-EVERY Person
-WHO abuses => this.pet @TODO
-WHEN NOT this.pet.dead @TODO
-MUST `give up pet`
 ```
 
 ```
@@ -66,7 +61,7 @@ sing: Action<Person>
 qualifies<T> (t) => t.walk && (drink(t) || t.eat)
 drink<T> (t) => t.`consuming an alcoholic beverage` || t.`consuming a non-alcoholic beverage`
 
-$ `Must you sing?` :: Person ? qualifies(this) => sing(this)
+$ `Must you sing?` :: p:Person ? qualifies(p) => sing(p)
 ```
 
 ### Abuses pet contradiction
@@ -74,14 +69,14 @@ $ `Must you sing?` :: Person ? qualifies(this) => sing(this)
 L5 encoding must detect the contradiction
 
 ```
-EVERY Person
-WHO abuses[this.pet]
-WHEN NOT this.pet.dead
-MUST `give up`[this.pet]
+EVERY p:Person
+WHO abuses[p.pet]
+WHEN NOT p.pet.dead
+MUST `give up`[p.pet]
 
-EVERY Person
-WHO NOT this.pet.dead
-MUST NOT `give up`[this.pet]
+EVERY p:Person
+WHO NOT p.pet.dead
+MUST NOT `give up`[p.pet]
 ```
 
 ```
@@ -95,13 +90,13 @@ Person {
 
 `give up`[Pet] :: Action<Person>
 
-$ `1: Must give up pet?` :: Person 
-    ? abuses[this.pet] && !this.pet.dead
-    => `give up`[this.pet]
+$ `1: Must give up pet?` :: p:Person 
+    ? abuses[p.pet] && !p.pet.dead
+    => `give up`[p.pet]
 
-$ `2: Must give up pet?` :: Person
-    ? !this.pet.dead
-    => !`give up`[this.pet]
+$ `2: Must give up pet?` :: p:Person
+    ? !p.pet.dead
+    => !`give up`[p.pet]
 ```
 
 ### German Tax Law
