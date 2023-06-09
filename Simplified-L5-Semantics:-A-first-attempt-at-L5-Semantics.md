@@ -162,22 +162,22 @@ $ Report abuse
 Every friend:Person, petowner:Person
 WHEN `{friend} abuses {petowner.pet}`
      AND petowner.pet.`is dead`
-MAY `{petowner} report {friend}`
+PERMITTED `{petowner} report {friend}`
 WITHIN `3 DAYS`
 IF FULFILLED AND PERFORMED
 	* Goes to jail (friend)
 	* Pays fine (friend)
 IF FULFILLED AND NOT PERFORMED
-	* `{petowner} gets sympathy`
+	* PERMITTED `{petowner} gets sympathy`
 IF NOT FULFILLED AND PERFORMED -- Possible
 	-- it is unambiguous to remove one of the above conditions
 	-- it will mean the same thing with just
 	-- (IF NOT FULFILLED)
-	* `{petowner} go to jail`
+	* OBLIGATED `{petowner} go to jail`
 -- TODO: This should be converted into a warning because
 -- this can be written as a 'global' regulative rule
 -- IF NOT FULFILLED AND NOT PERFORMED
--- 	* `{they breathe air}`
+-- 	* PERMITTED `{they breathe air}`
 
 * Goes to jail
 PARTY person:Person
@@ -190,7 +190,7 @@ OBLIGATED `{person} pay fine`
 WITHIN `1 DAY`
 
 -- (Note):
---     * `{petowner} goes to jail`
+--     * OBLIGATED `{petowner} goes to jail`
 -- In equivalent to:
 --     PARTY petowner:Person
 --     OBLIGATED `{petowner} goes to jail`
@@ -218,7 +218,7 @@ Person {
     OBLIGATED `{person} pays fine`
 
 * auto_generated_0 :: petowner:Person
-    OBLIGATED `{petowner} gets sympathy`
+    PERMITTED `{petowner} gets sympathy`
 
 $ `Report abuse` :: friend:Person, petowner:Person
     WHEN `{friend} abuses {petowner.pet}` && petowner.pet.`is dead`
