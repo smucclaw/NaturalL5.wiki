@@ -163,6 +163,7 @@ Every friend:Person, petowner:Person
 WHEN `{friend} abuses {petowner.pet}`
      AND petowner.pet.`is dead`
 MAY `{petowner} report {friend}`
+WITHIN `3 DAYS`
 IF FULFILLED AND PERFORMED
 	* Goes to jail (friend)
 	* Pays fine (friend)
@@ -173,8 +174,10 @@ IF NOT FULFILLED AND PERFORMED -- Possible
 	-- it will mean the same thing with just
 	-- (IF NOT FULFILLED)
 	* `{petowner} go to jail`
--- IF NOT FULFILLED AND NOT PERFORMED -- Type error
---	{petowner} goes to jail`
+-- TODO: This should be converted into a warning because
+-- this can be written as a 'global' regulative rule
+IF NOT FULFILLED AND NOT PERFORMED
+	* `{they breathe air}`
 
 * Goes to jail
 PARTY person:Person
@@ -230,15 +233,6 @@ $ `Report abuse` :: friend:Person, petowner:Person
         -- it matches a user defined regulative rule,
         -- so we use that instead of generating a new one.
         * `Goes to jail`(friend)
-```
-
-### Impossible conclusion from deontic actions
-```
-PARTY animal_hater:Person
-WHERE `{animal_hater} killed worm`
-MUST `{animal_hater} go to jail`
-IF RULE FULFILLED AND ACTION NOT TAKEN -- Type error (impossible)
-	...
 ```
 
 ### German Tax Law
