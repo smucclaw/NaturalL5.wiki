@@ -173,7 +173,7 @@ IF RULE NOT FULFILLED AND ACTION PERFORMED -- Possible
 	-- it is unambiguous to remove one of the above conditions
 	-- it will mean the same thing with just
 	-- (IF RULE NOT FULFILLED) || (IF ACTION NOT PERFORMED)
-	* `{petowner} goes to jail`
+	* Goes to jail (petowner)
 -- IF RULE NOT FULFILLED AND ACTION NOT PERFORMED -- Type error
 --	{petowner} goes to jail`
 
