@@ -56,7 +56,7 @@ deontic_temporal_action :=
     # MAY x -> Px
     ("MUST" | "MAY") ["NOT"] 
     action_expression @AGENDA
-    temporal_constraint
+    [temporal_constraint]
 
 temporal_constraint :=
     # BEFORE    ->  < 
