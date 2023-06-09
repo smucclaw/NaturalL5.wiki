@@ -173,8 +173,8 @@ IF RULE NOT FULFILLED AND ACTION PERFORMED -- Possible
 	-- it will mean the same thing with just
 	-- (IF RULE NOT FULFILLED) || (IF ACTION NOT PERFORMED)
 	`{petowner} goes to jail`
-IF RULE NOT FULFILLED AND ACTION NOT PERFORMED -- Type error
-	`{petowner} goes to jail`
+-- IF RULE NOT FULFILLED AND ACTION NOT PERFORMED -- Type error
+--	{petowner} goes to jail`
 ```
 
 ### German Tax Law
