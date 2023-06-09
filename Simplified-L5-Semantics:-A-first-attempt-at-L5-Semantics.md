@@ -214,7 +214,27 @@ $ `Report abuse` :: friend:Person, petowner:Person
         * `Goes to jail`(friend)
 ```
 
-### German Tax Law
+### Arithmetic
+```
+PARTY person:Person
+WHERE `demerit points`(person) < 10
+MUST `revoke license`
+
+`violate rule 1`(person) MEANS person.`ran red light`
+
+`demerit points`(person) MEANS 100 - 
+	`violate rule 1`(person) ? 10 : 0
+ 
+`demerit points`(person) MEANS 100 - 
+	IF `violate rule 1`(person)
+		THEN 10
+		ELSE 0
+```
+
+To determine what we need to ask
+1. Look the immediate (first namespaced) regulative rule
+2. Look at the constraints of said regulative rules, and figure out what attributes of the regulative rules are needed
+	1. If the constraints of the regulative rules involve a constitutive rule, then it will recursively expand until we have hit the end
 
 ### Legend
 ```
