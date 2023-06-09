@@ -5,7 +5,12 @@
 
 ## Cheesy Motto
 
-@TODO
+@TODO - pick one
+L5galese
+Enpowering Justice with Precise Precision!
+Parsing Justice, Byte to Byte
+Where VerbsRule and Ambiguity Drools
+Formalize the Law, Errors Withdraw
 
 ## Usage Flow
 
