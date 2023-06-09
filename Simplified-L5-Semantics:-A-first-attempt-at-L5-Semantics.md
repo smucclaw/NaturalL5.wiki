@@ -65,7 +65,7 @@ label := @desc: "`" wrapped and escaped
 $ Must you sing?
 PARTY Person
 WHO qualifies
-MUST sing
+OBLIGATED sing
 
 qualifies MEANS walks AND (drinks OR eats)
 drinks MEANS `consuming {`an alcoholic` OR `a non-alcoholic`} beverage`
@@ -95,11 +95,11 @@ L5 encoding must detect the contradiction
 PARTY petowner:Person
 WHO abuses[petowner.pet]
 WHEN NOT petowner.pet.dead
-MUST `give up`[petowner.pet]
+OBLIGATED `give up`[petowner.pet]
 
 PARTY petowner:Person
 WHO NOT petowner.pet.dead
-MUST NOT `give up`[petowner.pet]
+OBLIGATED NOT `give up`[petowner.pet]
 ```
 
 ```
@@ -129,7 +129,7 @@ $ Report abuse
 Every friend:Person, petowner:Person
 WHERE `{friend} abuses {petowner's pet}`
 WHEN petowner's pet `is dead`
-MUST `{petowner} report {friend}`
+OBLIGATED `{petowner} report {friend}`
 ```
 Or
 ```
@@ -137,7 +137,7 @@ $ Report abuse
 Every friend:Person, petowner:Person
 WHERE `{friend} abuses {petowner.pet}`
 WHEN petowner.pet.`is dead`
-MUST `{petowner} report {friend}`
+OBLIGATED `{petowner} report {friend}`
 ```
 
 ```
@@ -181,19 +181,19 @@ IF NOT FULFILLED AND PERFORMED -- Possible
 
 * Goes to jail
 PARTY person:Person
-MUST `{person} go to jail`
+OBLIGATED `{person} go to jail`
 WITHIN `1 DAY`
 
 * Pays fine
 PARTY person:Person
-MUST `{person} pay fine`
+OBLIGATED `{person} pay fine`
 WITHIN `1 DAY`
 
 -- (Note):
 --     * `{petowner} goes to jail`
 -- In equivalent to:
 --     PARTY petowner:Person
---     MUST `{petowner} goes to jail`
+--     OBLIGATED `{petowner} goes to jail`
 -- `petowner` gets type checked for this compilation
 ```
 
@@ -212,17 +212,17 @@ Person {
 `{Person} gets sympathy` :: Action<Person>
 
 * `Goes to jail` :: person:Person
-    MUST `{person} go to jail`
+    OBLIGATED `{person} go to jail`
 
 * `Pays fine` :: person:Person
-    MUST `{person} pays fine`
+    OBLIGATED `{person} pays fine`
 
 * auto_generated_0 :: petowner:Person
-    MUST `{petowner} gets sympathy`
+    OBLIGATED `{petowner} gets sympathy`
 
 $ `Report abuse` :: friend:Person, petowner:Person
     WHEN `{friend} abuses {petowner.pet}` && petowner.pet.`is dead`
-    MAY `{petowner} reports {friend}`
+    PERMITTED `{petowner} reports {friend}`
     IF FULFILLED && PERFORMED
         * `Goes to jail`(friend)
         * `Pays fine`(friend)
