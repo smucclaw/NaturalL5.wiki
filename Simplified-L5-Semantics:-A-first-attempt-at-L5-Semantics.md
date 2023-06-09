@@ -159,7 +159,22 @@ $`Report abuse` :: friend:Person, petowner:Person
 ### Deontic Actions
 
 ```
-@TODO
+$ Report abuse
+Every friend:Person, petowner:Person
+WHERE `{friend} abuses {petowner.pet}`
+WHEN petowner.pet.`is dead`
+MAY `{petowner} report {friend}`
+IF RULE FULFILLED AND ACTION PERFORMED
+	`{friend} goes to jail`
+IF RULE FULFILLED AND ACTION NOT PERFORMED
+	`{petowner} gets sympathy`
+IF RULE NOT FULFILLED AND ACTION PERFORMED -- Possible
+	-- it is unambiguous to remove one of the above conditions
+	-- it will mean the same thing with just
+	-- (IF RULE NOT FULFILLED) || (IF ACTION NOT PERFORMED)
+	`{petowner} goes to jail`
+IF RULE NOT FULFILLED AND ACTION NOT PERFORMED -- Type error
+	`{petowner} goes to jail`
 ```
 
 ### German Tax Law
