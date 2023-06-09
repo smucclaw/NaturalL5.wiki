@@ -173,7 +173,7 @@ IF RULE NOT FULFILLED AND ACTION PERFORMED -- Possible
 	-- it is unambiguous to remove one of the above conditions
 	-- it will mean the same thing with just
 	-- (IF RULE NOT FULFILLED) || (IF ACTION NOT PERFORMED)
-	`{petowner} goes to jail`
+	* `{petowner} goes to jail`
 -- IF RULE NOT FULFILLED AND ACTION NOT PERFORMED -- Type error
 --	{petowner} goes to jail`
 
@@ -186,6 +186,17 @@ WITHIN `1 DAY`
 PARTY person:Person
 MUST `{person} pay fine`
 WITHIN `1 DAY`
+
+-- (Note):
+-- * `{petowner} goes to jail` ===
+-- 		PARTY petowner:Person
+-- 		MUST `{petowner} goes to jail`
 ```
 
 ### German Tax Law
+
+### Legend
+```
+$ = Regulative Rule
+* = Regulative Rule as a consequence
+```
