@@ -176,8 +176,8 @@ IF NOT FULFILLED AND PERFORMED -- Possible
 	* `{petowner} go to jail`
 -- TODO: This should be converted into a warning because
 -- this can be written as a 'global' regulative rule
-IF NOT FULFILLED AND NOT PERFORMED
-	* `{they breathe air}`
+-- IF NOT FULFILLED AND NOT PERFORMED
+-- 	* `{they breathe air}`
 
 * Goes to jail
 PARTY person:Person
