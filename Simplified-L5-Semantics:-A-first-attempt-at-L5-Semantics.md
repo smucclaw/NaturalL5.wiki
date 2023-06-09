@@ -63,12 +63,14 @@ label := @desc: "`" wrapped and escaped
 
 ```
 $ Must you sing?
-PARTY Person
-WHO qualifies
-OBLIGATED sing
+PARTY person:Person
+WHO qualifies(person)
+OBLIGATED `{person} sing`
 
-qualifies MEANS walks AND (drinks OR eats)
-drinks MEANS `consuming {`an alcoholic` OR `a non-alcoholic`} beverage`
+-- constitutive rules specifies a function that applies to types with
+-- a certain interface
+qualifies(person) MEANS person.walks AND (drinks(person) OR person.eats)
+drinks(person) MEANS person.`consuming an alcoholic beverage` OR person.`consuming an non-alcoholic beverage`
 ```
 
 ```
@@ -79,12 +81,14 @@ Person {
   eat: bool
 }
 
-sing: Action<Person>
+`{Person} sing`: Action<Person>
 
 qualifies<T> (t) => t.walk && (drink(t) || t.eat)
 drink<T> (t) => t.`consuming an alcoholic beverage` || t.`consuming a non-alcoholic beverage`
 
-$ `Must you sing?` :: p:Person ? qualifies(p) => sing(p)
+$ `Must you sing?` :: person:Person 
+    WHEN qualifies<Person>(person) 
+    OBLIGATED `{person} sing`
 ```
 
 ### Abuses pet contradiction
