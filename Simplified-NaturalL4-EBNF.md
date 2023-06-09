@@ -30,9 +30,9 @@ regulative_rule :=
     ["UPON" event_label] 
     deontic_temporal_action
 
-    # What to do if regulation followed
+    # What to do if regulation followed @AGENDA: ambiguity
     ["IF_FULFILLED" (rule_label | regulative_rule)] 
-    # What to do if regulation violated
+    # What to do if regulation violated @AGENDA: ambiguity
     ["IF_NOT_FULFILLED" (rule_label | regulative_rule)]
 
     @TODO: Support WHERE clause?
@@ -51,7 +51,7 @@ conditional_constraint :=
     ["UNLESS" relational_predicate]
 
 deontic_temporal_action :=
-    # Standard deontic logic
+    # Dyadic deontic logic
     # MUST x -> Ox
     # MAY x -> Px
     ("MUST" | "MAY") ["NOT"] 
