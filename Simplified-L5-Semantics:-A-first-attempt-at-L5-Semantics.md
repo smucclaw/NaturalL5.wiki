@@ -6,11 +6,11 @@
 ## Cheesy Motto
 
 @TODO - pick one
-L5galese
-Enpowering Justice with Precise Precision!
-Parsing Justice, Byte to Byte
-Where VerbsRule and Ambiguity Drools
-Formalize the Law, Errors Withdraw
+1. L5galese
+2. Enpowering Justice with Precise Precision!
+3. Parsing Justice, Byte to Byte
+4. Where VerbsRule and Ambiguity Drools
+5. Formalize the Law, Errors Withdraw
 
 ## Usage Flow
 
