@@ -163,7 +163,7 @@ $`Report abuse` :: friend:Person, petowner:Person
 ### Deontic Actions
 ```
 $ Report abuse
-Every friend:Person, petowner:Person
+EVERY friend:Person, petowner:Person
 WHEN `{friend} abuses {petowner.pet}`
      AND petowner.pet.`is dead`
 PERMITTED `{petowner} report {friend}`
