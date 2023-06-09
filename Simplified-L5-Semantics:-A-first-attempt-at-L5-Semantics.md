@@ -188,9 +188,11 @@ MUST `{person} pay fine`
 WITHIN `1 DAY`
 
 -- (Note):
--- * `{petowner} goes to jail` ===
--- 		PARTY petowner:Person
--- 		MUST `{petowner} goes to jail`
+--     * `{petowner} goes to jail`
+-- In equivalent to:
+--     PARTY petowner:Person
+--     MUST `{petowner} goes to jail`
+-- `petowner` gets type checked for this compilation
 ```
 
 ### German Tax Law
