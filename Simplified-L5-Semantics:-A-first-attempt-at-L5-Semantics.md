@@ -165,9 +165,10 @@ WHERE `{friend} abuses {petowner.pet}`
 WHEN petowner.pet.`is dead`
 MAY `{petowner} report {friend}`
 IF RULE FULFILLED AND ACTION PERFORMED
-	`{friend} goes to jail`
+	* Goes to jail (friend)
+	* Pays fine (friend)
 IF RULE FULFILLED AND ACTION NOT PERFORMED
-	`{petowner} gets sympathy`
+	* `{petowner} gets sympathy`
 IF RULE NOT FULFILLED AND ACTION PERFORMED -- Possible
 	-- it is unambiguous to remove one of the above conditions
 	-- it will mean the same thing with just
@@ -175,6 +176,16 @@ IF RULE NOT FULFILLED AND ACTION PERFORMED -- Possible
 	`{petowner} goes to jail`
 -- IF RULE NOT FULFILLED AND ACTION NOT PERFORMED -- Type error
 --	{petowner} goes to jail`
+
+* Goes to jail
+PARTY person:Person
+MUST `{person} go to jail`
+WITHIN `1 DAY`
+
+* Pays fine
+PARTY person:Person
+MUST `{person} pay fine`
+WITHIN `1 DAY`
 ```
 
 ### German Tax Law
