@@ -195,6 +195,15 @@ WITHIN `1 DAY`
 -- `petowner` gets type checked for this compilation
 ```
 
+### Impossible conclusion from deontic actions
+```
+PARTY animal_hater:Person
+WHERE `{animal_hater} killed worm`
+MUST `{animal_hater} go to jail`
+IF RULE FULFILLED AND ACTION NOT TAKEN -- Type error (impossible)
+	...
+```
+
 ### German Tax Law
 
 ### Legend
