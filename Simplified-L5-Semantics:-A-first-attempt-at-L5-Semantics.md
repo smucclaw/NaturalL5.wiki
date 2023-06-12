@@ -339,5 +339,15 @@ $ = Regulative Rule
 ```
 
 ### TODO
-- Check that templated variables must be doubled quoted
-- For all instances of backticks (`), determine whether to use backticks or quotes
+To specify outside the EBNF
+
+1. `regulative_rule_conclusions`
+	- How will `FULFILLED` and `PERFORMED` be interpreted
+	- When to generate warnings
+2. `regulative_rule_conclusion_case`
+	- Syntax:
+	- "IF" (X) ["&&" (Y)]
+	- X or Y are ["NOT"] ("FULFILLED" | "PERFORMED")
+2. `relative_time_declaration` | `maatching_time_declaration`
+	- `relative_time_declaration` = `WITHIN 6 DAYS 4 HOURS 2 SECONDS OF 15/JUNE/CURR_YEAR`
+	- `matching_time_declaration` = `WITHIN 10/MARCH/CURR_YEAR TO 20/MAY/CURR_YEAR`
