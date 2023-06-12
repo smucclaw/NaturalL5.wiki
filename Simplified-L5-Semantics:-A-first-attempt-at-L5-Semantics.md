@@ -58,8 +58,8 @@ Person {
 
 `{Person} sing`: Action<Person>
 
-qualifies<T> (t) => t.walk && (drink(t) || t.eat)
-drink<T> (t) => t.`consuming an alcoholic beverage` || t.`consuming a non-alcoholic beverage`
+qualifies(t:Person) => t.walk && (drink(t) || t.eat)
+drink(t:Person) => t.`consuming an alcoholic beverage` || t.`consuming a non-alcoholic beverage`
 
 $ `Must you sing?` :: person:Person 
     WHEN qualifies<Person>(person) 
