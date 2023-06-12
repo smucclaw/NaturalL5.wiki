@@ -26,7 +26,103 @@
     - A higher level API over the AST of _L5_ can also be written to simplify backend implementations.
 
 ## EBNF
+```
+Elaborate L5 EBNF
 
+valid_program := () | top_level...
+
+top_level := 
+public_regulative_rule
+    | private_regulative_rule
+    | constitutive_definition
+    | action_declaration
+    | type_definition
+    | comments
+
+# Top level targets
+public_regulative_rule := "$" regulative_rule
+private_regulative_rule := "*" regulative_rule
+
+regulative_rule := 
+    # Name of rule
+    regulative_label 
+
+    # Entities the rule acts on
+    "::" typed_arg_decl ("," typed_arg_decl)...
+
+    # When to apply the regulative rule
+    [regulative_constraint]
+
+    # Permissions/Obligations granted
+    deontic_temporal_action
+
+    # Regulative rule conclusions
+    [regulative_rule_conclusions]...
+
+constitutive_definition :=
+    constitutive_label "(" typed_arg_decl ("," typed_arg_decl )")" 
+        "=>" boolean_expr
+
+regulative_constraint := 
+
+# [PERMITTED | OBLIGATED] [ACTION] [TEMPORAL_CONSTRAINT]
+deontic_temporal_action :=
+    ["!"] ("PERMITTED" | "OBLIGATED") action [temporal_constraint]
+
+regulative_rule_conclusions := 
+    regulative_rule_conclusion_case 
+    (regulative_rule_invocation)...
+
+regulative_rule_conclusion_case := @further_specification
+regulative_rule_invocation := regulative_label "(" arg_label ("," arg_label) ")"
+
+action := action_label "::" action_definition
+action_definition := "Action" "<" type_label ("," type_label)... ">"
+
+temporal_constraint := 
+    ("WITHTIN" | "BETWEEN" | "BEFORE" | "BEFORE ON" | "AFTER" | "AFTER ON" | "ON")
+    (aboslute_time_declaration | relative_time_declaration | matching_time_declaration)
+
+# 03/20/2013
+absolute_time_declaration := numeric_date "/" numeric_month "/" numeric_year
+relative_time_declaration := @regex(\d+) @further_specification
+matching_time_declaration := @further_specification
+
+typed_arg_decl := arg_label ":" type_label
+
+type_definition := 
+    type_label "{" 
+    type_property_label ":" type_label ";"
+    "}"
+
+regulative_label := @further_specification
+arg_label := @further_specification
+type_property_label := @further_specification
+
+# t.walk && (drink(t) || t.eat)
+boolean_expr := @further_specification
+
+type_label :=
+    literal_type_label
+    | identifier
+    | quoted_identifier
+literal_type_label := "bool" | "int"
+
+# walk
+identifier := @TODO
+# `consumes alcohol`
+quoted_identifier := @TODO
+# `{Person} consumes alcohol`
+typed_templated_identifier := @TODO
+# `{person} consumes alcohol`
+instanced_templated_identifier := @TODO
+
+numeric_date := @further_specification
+numeric_month := @further_specification
+numeric_year := @further_specification
+
+comments := "--" @regex([^\n]*)
+```
 
 
 ## Data model
