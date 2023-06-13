@@ -62,7 +62,7 @@ constitutive_definition :=
         "=>" expression
 
 regulative_constraint := 
-    "WHEN" boolean_valued_expression
+    "WHEN" bool_valued_expression
 
 # [PERMITTED | OBLIGATED] [ACTION] [TEMPORAL_CONSTRAINT]
 deontic_temporal_action :=
@@ -99,10 +99,22 @@ arg_label := @further_specification
 type_property_label := @further_specification
 
 # t.walk && (drink(t) || t.eat)
-expression := @further_specification
+expression := 
+    | "(" expression ")"
+    | conditional_expr
+    | unaryop_expr
+    | binaryop_expr
+    | term 
 
-# Type-checked expression
-boolean_valued_expression := expression 
+conditional_expr := bool_valued_expression "?" expression ":" expression
+unaryop_expr := ("!" | "-") expression
+binaryop_expr := 
+    int_valued_expression ("-" | "+" | "*" | "/") int_valued_expression
+    | bool_valued_expression ("&&" | "||") bool_valued_expression
+
+# Type-checked expressions
+bool_valued_expression := expression 
+int_valued_expression := expression
 
 type_label :=
     literal_type_label
