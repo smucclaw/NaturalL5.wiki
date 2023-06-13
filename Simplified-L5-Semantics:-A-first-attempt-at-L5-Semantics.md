@@ -91,12 +91,8 @@ typed_arg_decl := arg_label ":" type_label
 
 type_definition := 
     type_label "{" 
-    type_property_label ":" type_label ";"
+    type_attribute_label ":" type_label ";"
     "}"
-
-regulative_label := @further_specification
-arg_label := @further_specification
-type_property_label := @further_specification
 
 # t.walk && (drink(t) || t.eat)
 expression := 
@@ -112,15 +108,30 @@ binaryop_expr :=
     int_valued_expression ("-" | "+" | "*" | "/") int_valued_expression
     | bool_valued_expression ("&&" | "||") bool_valued_expression
 
+term := 
+    literal
+    | regular_identifer
+    | instanced_templated_identifier
+    | attribute_access
+
+attribute_access := expression "." regular_identifer
+
 # Type-checked expressions
 bool_valued_expression := expression 
 int_valued_expression := expression
 
-type_label :=
-    literal_type_label
-    | identifier
-    | quoted_identifier
-literal_type_label := "bool" | "int"
+regulative_label := regular_identifer
+constitutive_label := regular_identifer
+action_label := regular_identifer | typed_templated_identifier
+arg_label := regular_identifer
+type_attribute_label := regular_identifer
+type_label := literal_type | regular_identifer
+
+literal_type := "bool" | "int"
+literal := @regex("\d+") | "True" | "False"
+
+# Define this because it's used everywhere
+regular_identifer := identifier | quoted_identifier
 
 # walk
 identifier := @regex("[a-zA-Z_][a-zA-Z0-9_]*")
@@ -141,7 +152,7 @@ numeric_date := @further_specification
 numeric_month := @further_specification
 numeric_year := @further_specification
 
-comments := "--" @regex([^\n]*)
+comments := "--" @regex("[^\n]*")
 ```
 
 
