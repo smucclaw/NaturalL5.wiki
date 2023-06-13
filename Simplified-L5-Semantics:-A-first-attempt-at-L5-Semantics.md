@@ -26,9 +26,7 @@
     - A higher level API over the AST of _L5_ can also be written to simplify backend implementations.
 
 ## Elaborate L5 EBNF
-```
-Elaborate L5 EBNF
-
+```ebnf
 valid_program := () | top_level...
 
 top_level := 
