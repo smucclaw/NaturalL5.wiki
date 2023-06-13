@@ -25,7 +25,7 @@
     - The AST of _L5_ can be transpiled to JSON, which different backends can use.
     - A higher level API over the AST of _L5_ can also be written to simplify backend implementations.
 
-## EBNF
+## Elaborate L5 EBNF
 ```
 Elaborate L5 EBNF
 
@@ -61,9 +61,10 @@ regulative_rule :=
 
 constitutive_definition :=
     constitutive_label "(" typed_arg_decl ("," typed_arg_decl )")" 
-        "=>" boolean_expr
+        "=>" expression
 
 regulative_constraint := 
+    "WHEN" boolean_valued_expression
 
 # [PERMITTED | OBLIGATED] [ACTION] [TEMPORAL_CONSTRAINT]
 deontic_temporal_action :=
@@ -85,7 +86,7 @@ temporal_constraint :=
 
 # 03/20/2013
 absolute_time_declaration := numeric_date "/" numeric_month "/" numeric_year
-relative_time_declaration := @regex(\d+) @further_specification
+relative_time_declaration := @regex("\d+") @further_specification
 matching_time_declaration := @further_specification
 
 typed_arg_decl := arg_label ":" type_label
@@ -100,7 +101,10 @@ arg_label := @further_specification
 type_property_label := @further_specification
 
 # t.walk && (drink(t) || t.eat)
-boolean_expr := @further_specification
+expression := @further_specification
+
+# Type-checked expression
+boolean_valued_expression := expression 
 
 type_label :=
     literal_type_label
@@ -109,13 +113,19 @@ type_label :=
 literal_type_label := "bool" | "int"
 
 # walk
-identifier := @TODO
+identifier := @regex("[a-zA-Z_][a-zA-Z0-9_]*")
+
+# Backtick-quoted string, escapes `
 # `consumes alcohol`
-quoted_identifier := @TODO
-# `{Person} consumes alcohol`
-typed_templated_identifier := @TODO
-# `{person} consumes alcohol`
-instanced_templated_identifier := @TODO
+quoted_identifier := @further_specification
+
+# Doublequotes-quoted string, escapes ", {, }
+# "{Person} consumes alcohol"
+typed_templated_identifier := @further_specification
+
+# Doublequotes-quoted string, escapes ", {, }
+# "{person.child} consumes alcohol"
+instanced_templated_identifier := @further_specification
 
 numeric_date := @further_specification
 numeric_month := @further_specification
